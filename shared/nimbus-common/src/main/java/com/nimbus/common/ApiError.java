@@ -1,5 +1,6 @@
 package com.nimbus.common;
 
+import com.nimbus.common.enums.ResponseCodes;
 import lombok.*;
 
 @Getter
@@ -11,23 +12,16 @@ public class ApiError {
     private String errorMessage;
     private int errorCode;
 
-    public static ApiError of(ErrorCode errorCode) {
+    public static ApiError of(ResponseCodes.ErrorCode errorCode) {
         return ApiError.builder()
-                .errorMessage(errorCode.message)
-                .errorCode(errorCode.code)
+                .errorMessage(errorCode.getMessage())
+                .errorCode(errorCode.getCode())
                 .build();
     }
-
-    @Getter
-    public enum ErrorCode {
-        INVALID_FIELD_VALUE(1001, "Invalid field value");
-
-        private final int code;
-        private final String message;
-
-        ErrorCode(int code, String message) {
-            this.code = code;
-            this.message = message;
-        }
+    public static ApiError of(ResponseCodes.ErrorCode errorCode,String field) {
+        return ApiError.builder()
+                .errorMessage(String.format("%s for field: %s",errorCode.getMessage(),field))
+                .errorCode(errorCode.getCode())
+                .build();
     }
 }
